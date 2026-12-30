@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joven Digital</title>
+<meta name="claude:search" content="Prototipo de una app en español donde jóvenes de un barrio enseñan a personas mayores a usar el celular. Permite practicar trámites en un celular simulado, reservar una clase de ejemplo y aprender a reconocer estafas. Letra grande ajustable, fondo blanco y amarillo. También: alfabetización digital, clases de celular para adultos mayores.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17152b);--ink:light-dark(#1d1a3d,#f6f3ff);--sun:light-dark(#ffcb2e,#4a3a08);--soft:light-dark(#fff3cc,#2a2645);--line:light-dark(#8d89a8,#8a85ad);--act:light-dark(#c42d17,#ff9a85);--onact:light-dark(#fff,#2b0801);--ok:light-dark(#0b6640,#7fe0b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}html.g{font-size:21px}html.x{font-size:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1{font-size:clamp(1.75rem,5vw,2.6rem);line-height:1.08;margin:0 0 .5rem;text-wrap:balance}h2{font-size:1.35rem;line-height:1.2;margin:0 0 .6rem}
+p{margin:0 0 .8rem;max-width:62ch}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:52px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);padding:.5rem 1rem}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--act);outline-offset:3px}
+h1:focus{outline:0}
+.pri{background:var(--act);border-color:var(--act);color:var(--onact);font-weight:700}
+.w{max-width:1080px;margin:auto;padding-inline:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+header{background:var(--sun)}
+.logo{font-weight:700;font-size:22px;display:flex;gap:10px;align-items:center}
+.tam{display:flex;align-items:center;gap:6px;font-size:15px}.tam button{width:46px;min-height:46px;padding:0;font-weight:700;border-color:transparent;background:transparent}
+.tam button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:480px){.tam span{display:none}}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:2px solid var(--ink)}
+nav .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px}
+nav a{display:grid;justify-items:center;gap:2px;padding:6px 2px;font-size:15px;color:inherit;text-decoration:none;border-radius:12px;min-height:58px}
+nav a[aria-current]{background:var(--sun);font-weight:700}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<header><div class="w"><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="8" y="2" width="18" height="30" rx="5" fill="var(--ink)"/><path d="M12 15q5 7 10 0" fill="none" stroke="var(--sun)" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="10" r="1.7" fill="var(--sun)"/><circle cx="21" cy="10" r="1.7" fill="var(--sun)"/></svg>Joven Digital</div>
+<div class="tam" role="group" aria-label="Tamaño de la letra"><span>Letra</span><button id="t0" data-a="tam" data-v="" aria-label="Letra normal" style="font-size:16px">A</button><button id="t1" data-a="tam" data-v="g" aria-label="Letra grande" style="font-size:21px">A</button><button id="t2" data-a="tam" data-v="x" aria-label="Letra muy grande" style="font-size:27px">A</button></div></div></header>
+
+<style>
+.hero{background:var(--sun);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:end}
+.hero .tx{padding-block:28px 40px;align-self:center}.hero svg{display:block;width:100%;height:auto}
+@media(max-width:640px){.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.hero .tx{padding-block:18px 8px}.hero svg{max-width:420px;margin:auto}}
+section{padding-block:28px}
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.op{text-align:left;display:block;width:100%;padding:.8rem 1rem}.op b{display:block;font-size:1.12rem}.op[aria-pressed=true]{background:var(--soft);border-color:var(--act);box-shadow:inset 0 0 0 2px var(--act)}
+.pe{display:flex;gap:12px;align-items:center}.pe svg{flex:none;width:64px;height:64px}
+.mu{font-size:max(15px,.86rem)}
+.av{background:var(--soft);padding:14px 18px;border-radius:14px}
+.pasos{display:flex;gap:6px;margin:0 0 14px;max-width:420px}.pasos i{flex:1;height:10px;border-radius:9px;border:2px solid var(--ink)}.pasos .h{background:var(--ink)}
+.prac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:32px;align-items:center}
+@media(max-width:640px){.prac{grid-template-columns:minmax(0,1fr);gap:14px}}
+.cel{background:#1d1a3d;padding:14px 12px 20px;border-radius:36px;width:100%;max-width:320px;margin:auto;border:2px solid var(--line)}
+.pan{background:#fff;color:#1d1a3d;border-radius:24px;padding:14px;min-height:340px}
+.pan .ba{display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px}.pan h3{margin:0 0 12px;font-size:20px;line-height:1.2}
+.pan button{display:block;width:100%;margin-bottom:10px;background:#efedf8;border:2px solid #efedf8;color:#1d1a3d;text-align:left;font-size:18px}
+.pan .no{border-color:#8d89a8;background:#fff}.pan .pis{border-color:#c42d17;background:#fff3cc;font-weight:700}
+.msj{min-height:3.2em;font-weight:700}
+.sms{border:2px solid var(--ink);border-radius:20px 20px 20px 4px;padding:16px 20px;font-size:1.12rem;max-width:560px;margin:0 0 16px;background:var(--soft)}
+label{display:block;font-weight:700;margin-bottom:6px}input{width:100%;max-width:420px;min-height:54px;padding:.4rem .9rem;border:2px solid var(--ink);border-radius:14px;background:var(--bg)}
+dl{margin:0 0 16px;display:grid;gap:8px}dl div{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}dd{margin:0;font-weight:700}
+.dip{border:4px double var(--act);border-radius:18px;padding:26px 20px;text-align:center;max-width:560px;margin-bottom:18px}.dip p{margin-inline:auto}
+ol,ul{margin:0 0 1rem;padding-left:1.3em}li{margin-bottom:.45rem}
+footer{border-top:1px solid var(--line);padding-block:18px;font-size:15px}
+</style>
+<main id="m"></main>
+<footer><div class="w">Prototipo académico de Camilo Andrés López Naizaque, grupo 56652. Los jóvenes, horarios y mensajes son ejemplos. No se cobra ni se agenda nada real, y nunca se piden claves.</div></footer>
+<nav aria-label="Principal"><div class="w">
+<a href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 9v11h12V9"/></svg>Inicio</a>
+<a href="#practicar"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Practicar</a>
+<a href="#reservar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/></svg>Reservar</a>
+<a href="#estafas"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v7c0 5 4 8 8 10 4-2 8-5 8-10V5zM12 8v5M12 16.5v.1"/></svg>Estafas</a>
+</div></nav>
+
+<script>
+{
+const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TEMAS=[['Pedir una cita médica','Entrar, escoger el día y confirmar'],['Descargar un recibo','Encontrarlo y verlo sin pagar de más'],['Hacer una videollamada','Ver y saludar a la familia'],['Evitar estafas','Reconocer mensajes falsos']];
+const JOV=[
+ {n:'Valentina',e:22,d:'Explica despacio y repite sin afán',t:[0,1,3],h:['9:00 a. m.','11:00 a. m.'],c:'#7a4a2c',r:'#6a3fb5'},
+ {n:'Mateo',e:20,d:'Le gusta enseñar con ejemplos',t:[0,2,3],h:['10:00 a. m.','3:00 p. m.'],c:'#2b2030',r:'#c42d17'},
+ {n:'Laura',e:24,d:'Escribe cada paso en letra grande',t:[1,2],h:['2:00 p. m.','4:00 p. m.'],c:'#a3542a',r:'#0b7a6b'},
+ {n:'Santiago',e:23,d:'Tranquilo, va al ritmo de cada persona',t:[0,1,2,3],h:['8:00 a. m.','5:00 p. m.'],c:'#1c1a22',r:'#2458b8'}];
+const LUG=['En la casa','En el salón comunal'];
+const PLAN=[['Clase individual','$25.000','Una hora, solo para usted'],['Paquete de cuatro clases','$90.000','Ahorra $10.000'],['Taller en grupo','$10.000 por persona','Solo en el salón comunal']];
+const GUIAS=[
+ {t:'Pedir una cita médica',s:[
+  ['Busque la aplicación de su EPS y tóquela.','Mi celular',['Cámara','Mi EPS','Música'],1],
+  ['Ahora toque donde dice Pedir cita.','Mi EPS',['Pedir cita','Mis datos','Resultados'],0],
+  ['Escoja Medicina general.','¿Qué cita necesita?',['Odontología','Laboratorio','Medicina general'],2],
+  ['Escoja el martes a las 9 de la mañana.','Citas disponibles',['Lunes, 4:00 p. m.','Martes, 9:00 a. m.','Jueves, 2:00 p. m.'],1],
+  ['Revise los datos y toque Confirmar.','Martes, 9:00 a. m.',['Cancelar','Confirmar'],1]]},
+ {t:'Descargar un recibo',s:[
+  ['Abra la aplicación de su empresa de servicios.','Mi celular',['Galería','Reloj','Servicios del hogar'],2],
+  ['Toque Mis facturas.','Servicios del hogar',['Mis facturas','Reportar un daño','Oficinas'],0],
+  ['Escoja la factura de este mes, que está de primera.','Mis facturas',['Este mes','Mes pasado','Hace dos meses'],0],
+  ['Toque Descargar. Eso solo guarda el recibo, no paga nada.','Factura de este mes',['Pagar ahora','Descargar'],1]]},
+ {t:'Hacer una videollamada',s:[
+  ['Abra WhatsApp.','Mi celular',['Calculadora','WhatsApp','Linterna'],1],
+  ['Busque a su familiar y toque su nombre. En este ejemplo es Ana.','Chats',['Ana, mi hija','Grupo del edificio','Droguería'],0],
+  ['Toque Videollamada.','Ana, mi hija',['Escribir mensaje','Enviar foto','Videollamada'],2],
+  ['¡Ana contestó! Cuando termine, toque Colgar.','Hablando con Ana',['Silenciar','Colgar'],1]]}];
+const SMS=[
+ ['“Su cuenta será bloqueada HOY. Entre a este enlace y escriba su clave.”',1,'Es una estafa. Los bancos no piden la clave por mensaje, y el afán es una señal de engaño.'],
+ ['“Le recordamos su cita del martes a las 9:00 a. m. Lleve su documento.” Usted sí pidió esa cita.',0,'Parece confiable: usted pidió la cita y el mensaje no pide claves, dinero ni entrar a un enlace.'],
+ ['“Hola, mamá, cambié de número. Necesito que me mande plata ya.”',1,'Es una estafa muy común. Llame a su hijo al número de siempre antes de hacer cualquier cosa.'],
+ ['“¡Ganó un premio! Para reclamarlo, díganos el código que le llegó.”',1,'Es una estafa. Ese código abre sus cuentas. No se lo dé a nadie, ni siquiera a un joven profesor.']];
+const cero=()=>({p:0,tema:null,jov:null,lug:null,dia:null,hora:null,plan:null,nom:''});
+let S={r:cero(),g:null,s:0,bien:false,mal:0,q:0,pun:0,resp:null,tam:'g'},CL=[];
+try{CL=JSON.parse(localStorage.getItem('jd-clases'))||[];S.tam=localStorage.getItem('jd-tam')??'g'}catch(e){}
+const guarda=()=>{try{localStorage.setItem('jd-clases',JSON.stringify(CL));localStorage.setItem('jd-tam',S.tam)}catch(e){}};
+const cara=j=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="var(--sun)"/><path d="M10 58q3-17 22-17t22 17A32 32 0 0 1 10 58z" fill="${j.r}"/>${/a$/.test(j.n)?`<path d="M18 44V26q0-15 14-15t14 15v18z" fill="${j.c}"/>`:''}<rect x="27" y="34" width="10" height="12" rx="5" fill="#c98a62"/><circle cx="32" cy="26" r="12" fill="#e0a47c"/><path d="M19 27q-1-16 13-16t13 16q-4-8-13-8t-13 8z" fill="${j.c}"/><path d="M27 30q5 5 10 0" fill="none" stroke="#5a2c17" stroke-width="2" stroke-linecap="round"/></svg>`;
+const op=(a,v,on,h)=>`<button class="op" data-a="${a}" data-v="${v}" aria-pressed="${on}">${h}</button>`;
+const dias=()=>{const o=[],d=new Date();while(o.length<4){d.setDate(d.getDate()+1);if(d.getDay())o.push(d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'}))}return o};
+const barra=(n,t)=>`<div class="pasos" role="img" aria-label="Paso ${n+1} de ${t}">${Array.from({length:t},(_,i)=>`<i class="${i<=n?'h':''}"></i>`).join('')}</div>`;
+const dibujo=`<svg viewBox="0 0 520 380" role="img" aria-label="Un joven le muestra el celular a una señora mayor, sentados en un sofá">
+<defs><linearGradient id="so" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f7f86"/><stop offset="1" stop-color="#2c6470"/></linearGradient><clipPath id="c1"><path d="M70 380q0-150 98-150t104 150z"/></clipPath><clipPath id="c2"><path d="M262 380q0-160 100-160t104 160z"/></clipPath></defs>
+<rect x="40" y="30" width="112" height="92" rx="6" fill="#fff"/><path d="M48 114l28-40 20 24 16-16 32 32z" fill="#e8895a"/><circle cx="122" cy="56" r="10" fill="#ffcb2e"/>
+<path d="M452 210q-34-58-4-104 26 50 4 104zM456 210q6-60 50-76-4 54-50 76z" fill="#2f7a4d"/><path d="M430 206h52l-8 50h-36z" fill="#c42d17"/>
+<rect x="8" y="200" width="504" height="200" rx="44" fill="url(#so)"/><path d="M260 214v166" stroke="#234f5a" stroke-width="4"/>
+<path d="M70 380q0-150 98-150t104 150z" fill="#6a3fb5"/><path d="M200 220h90v170h-60q10-90-30-170z" fill="#53309a" clip-path="url(#c1)"/><path d="M146 232l22 40 24-40z" fill="#fff"/>
+<rect x="152" y="196" width="34" height="48" rx="17" fill="#c98a62"/><circle cx="170" cy="96" r="25" fill="#cfcbd6"/><path d="M112 164q-6-66 58-66t58 66q-2 26-14 36h-88q-12-10-14-36z" fill="#dcd9e2"/><ellipse cx="170" cy="168" rx="44" ry="50" fill="#e6ad86"/><path d="M126 160q4-44 48-44 36 0 41 44-24-6-39-24-18 20-50 24z" fill="#efedf4"/>
+<g fill="none" stroke="#1d1a3d" stroke-width="4"><circle cx="153" cy="170" r="13"/><circle cx="189" cy="170" r="13"/><path d="M166 170h10"/></g><path d="M154 197q18 14 34-2" fill="none" stroke="#7a2f1b" stroke-width="4" stroke-linecap="round"/><path d="M151 171h4M188 171h4" stroke="#1d1a3d" stroke-width="5" stroke-linecap="round"/>
+<path d="M262 380q0-160 100-160t104 160z" fill="#c42d17"/><path d="M398 210h80v180h-50q8-96-30-180z" fill="#9c2110" clip-path="url(#c2)"/><path d="M322 230q38 40 80 0l-8 34q-32 22-64 0z" fill="#e0563f"/>
+<rect x="344" y="182" width="36" height="52" rx="18" fill="#a96a45"/><ellipse cx="360" cy="146" rx="43" ry="50" fill="#c98a62"/><path d="M312 148q-10-68 48-68 62 0 48 70-6-24-18-32-34 12-62-2-12 10-16 32z" fill="#2b2030"/><path d="M340 150h5M372 150h5" stroke="#1d1a3d" stroke-width="7" stroke-linecap="round"/><path d="M340 172q17 16 34 0" fill="none" stroke="#5a2313" stroke-width="4" stroke-linecap="round"/>
+<path d="M100 372q40-26 122-50" fill="none" stroke="#7a4cc7" stroke-width="42" stroke-linecap="round"/><path d="M430 372q-50-22-122-48" fill="none" stroke="#d8432b" stroke-width="42" stroke-linecap="round"/>
+<g transform="rotate(-5 264 300)"><rect x="228" y="240" width="72" height="124" rx="13" fill="#1d1a3d"/><rect x="235" y="250" width="58" height="102" rx="6" fill="#fff"/><rect x="242" y="260" width="44" height="18" rx="5" fill="#ffcb2e"/><rect x="242" y="284" width="44" height="18" rx="5" fill="#c9e3e6"/><rect x="242" y="308" width="44" height="18" rx="5" fill="#c42d17"/></g>
+<circle cx="226" cy="322" r="18" fill="#e6ad86"/><path d="M322 330q-22-2-38-14" stroke="#c98a62" stroke-width="18" stroke-linecap="round" fill="none"/></svg>`;
+const V={
+inicio(){return `<div class="hero"><div class="w"><div class="tx"><h1 tabindex="-1">Aprenda a usar su celular, sin afán y sin miedo</h1><p>Un joven capacitado del barrio Quiroga le enseña a su ritmo, en la casa o en el salón comunal.</p><div class="row"><button class="pri" data-a="ir" data-v="reservar">Reservar una clase</button><button data-a="ir" data-v="practicar">Practicar ahora</button></div></div>${dibujo}</div></div>
+${CL.length?`<section><div class="w"><h2>Mis clases</h2><div class="tr">${CL.map((c,i)=>`<div class="av"><b>${esc(c.tema)}</b><p>${esc(c.dia)}, ${esc(c.hora)}<br>Con ${esc(c.jov)}, ${esc(c.lug.toLowerCase())}</p><button data-a="borra" data-v="${i}">Cancelar clase</button></div>`).join('')}</div></div></section>`:''}
+<section><div class="w"><h2>¿Qué quiere aprender?</h2><div class="tr">${TEMAS.map((t,i)=>op('tema0',i,false,`<b>${t[0]}</b>${t[1]}`)).join('')}</div></div></section>
+<section><div class="w"><h2>Así funciona</h2><ol><li><b>Reserva</b> usted o su familia, por WhatsApp, por teléfono o aquí.</li><li><b>Se asigna un joven</b> capacitado del barrio.</li><li><b>Aprende con un trámite real</b> en su propio celular. Usted escribe sus claves; nadie más las ve.</li><li><b>Se queda con una guía</b> impresa en letra grande.</li></ol><p class="av"><b>Precio claro:</b> clase individual $25.000, cuatro clases por $90.000 o taller en grupo a $10.000 por persona. El 70 % es para el joven y el 30 % para el salón comunal.</p></div></section>`},
+practicar(){
+ if(S.g===null)return `<section><div class="w"><h1 tabindex="-1">Practique en un celular de mentiras</h1><p>Toque sin miedo: aquí nada se daña y no se gasta plata.</p><div class="tr">${GUIAS.map((g,i)=>op('guia',i,false,`<b>${g.t}</b>${g.s.length} pasos`)).join('')}</div></div></section>`;
+ const g=GUIAS[S.g];
+ if(S.s>=g.s.length)return `<section><div class="w"><div class="dip"><h1 tabindex="-1">¡Lo logró!</h1><p>Usted completó la práctica</p><h2>${g.t}</h2><p>Cada pequeño logro merece un aplauso.</p></div><h2>Guía para repasar</h2><ol>${g.s.map(x=>`<li>${x[0]}</li>`).join('')}</ol><div class="row"><button class="pri" data-a="otra">Practicar otra cosa</button><button data-a="guia" data-v="${S.g}">Repetir</button><button data-a="ir" data-v="reservar">Aprenderlo con un joven</button></div></div></section>`;
+ const x=g.s[S.s];
+ return `<section><div class="w prac"><div>${barra(S.s,g.s.length)}<p>${g.t}: paso ${S.s+1} de ${g.s.length}</p><h1 tabindex="-1">${x[0]}</h1><p class="msj" role="status">${S.bien?'¡Muy bien! Ese era el botón.':S.mal?`Casi. Busque el botón que dice “${x[2][x[3]]}”. Tranquilo, no se dañó nada.`:''}</p><div class="row">${S.bien?`<button class="pri" data-a="sig">Siguiente paso</button>`:''}<button data-a="atras">${S.s?'Paso anterior':'Volver'}</button></div></div>
+ <div class="cel"><div class="pan"><div class="ba"><span>10:15</span><span>Práctica</span></div><h3>${x[1]}</h3>${x[2].map((b,i)=>`<button data-a="toca" data-v="${i}" class="${i===x[3]&&(S.bien||S.mal)?'pis':''}">${b}</button>`).join('')}</div></div></div></section>`},
+reservar(){const r=S.r,j=JOV[r.jov];let h='',ok=false,t='';
+ if(r.p===0){t='¿Qué quiere aprender?';ok=r.tema!==null;h=`<div class="tr">${TEMAS.map((x,i)=>op('tema',i,r.tema===i,`<b>${x[0]}</b>${x[1]}`)).join('')}</div>`}
+ if(r.p===1){t='¿Con quién quiere aprender?';ok=r.jov!==null;h=`<div class="tr">${JOV.map((x,i)=>x.t.includes(r.tema)?op('jov',i,r.jov===i,`<span class="pe">${cara(x)}<span><b>${x.n}, ${x.e} años</b>${x.d}</span></span>`):'').join('')}</div><p class="mu" style="margin-top:12px">Jóvenes de ejemplo que enseñan “${TEMAS[r.tema][0]}”.</p>`}
+ if(r.p===2){t='¿Dónde y cuándo?';ok=r.lug!==null&&r.dia&&r.hora;h=`<h2>Lugar</h2><div class="tr">${LUG.map((x,i)=>op('lug',i,r.lug===i,`<b>${x}</b>`)).join('')}</div><h2 style="margin-top:22px">Día</h2><div class="tr">${dias().map(x=>op('dia',x,r.dia===x,`<b>${x}</b>`)).join('')}</div><h2 style="margin-top:22px">Hora de ${j.n}</h2><div class="tr">${j.h.map(x=>op('hora',x,r.hora===x,`<b>${x}</b>`)).join('')}</div>`}
+ if(r.p===3){t='¿Qué plan prefiere?';ok=r.plan!==null;h=`<div class="tr">${PLAN.map((x,i)=>i===2&&r.lug===0?'':op('plan',i,r.plan===i,`<b>${x[0]}</b>${x[1]}<br>${x[2]}`)).join('')}</div><div style="margin-top:22px"><label for="nom">Nombre de quien toma la clase</label><input id="nom" autocomplete="off" maxlength="40" value="${esc(r.nom)}" placeholder="Por ejemplo: Rosa"></div>`}
+ if(r.p===4)return `<section><div class="w"><h1 tabindex="-1">Clase reservada${r.nom.trim()?', '+esc(r.nom.trim()):''}</h1><p>Es una simulación: no se cobró ni se agendó nada.</p><dl>${[['Tema',TEMAS[r.tema][0]],['Con',j.n],['Lugar',LUG[r.lug]],['Día',r.dia],['Hora',r.hora],['Plan',PLAN[r.plan][0]],['Valor',PLAN[r.plan][1]]].map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><p class="av"><b>Recuerde:</b> ${j.n} nunca le pedirá su clave. Tenga el celular cargado y un cuaderno a la mano.</p><div class="row" style="margin-top:16px"><button class="pri" data-a="ir" data-v="inicio">Ver mis clases</button><button data-a="nueva">Reservar otra</button></div></div></section>`;
+ return `<section><div class="w">${barra(r.p,4)}<p>Paso ${r.p+1} de 4</p><h1 tabindex="-1">${t}</h1>${h}<div class="row" style="margin-top:24px">${r.p?'<button data-a="ant">Atrás</button>':''}${ok?`<button class="pri" data-a="cont">${r.p===3?'Confirmar reserva':'Continuar'}</button>`:'<p style="align-self:center;margin:0">Toque una opción para continuar.</p>'}</div></div></section>`},
+estafas(){const n=SMS.length;
+ if(S.q>=n)return `<section><div class="w"><h1 tabindex="-1">Acertó ${S.pun} de ${n}</h1><p>${S.pun===n?'Excelente. Usted ya sabe reconocer un engaño.':'Muy bien por practicar. Puede repetir las veces que quiera.'}</p><h2>Cuatro reglas para cuidarse</h2><ul><li>No le dé sus claves ni sus códigos a nadie.</li><li>Si le meten afán, pare y respire. El afán es una trampa.</li><li>Si un familiar pide plata, llámelo al número de siempre.</li><li>Si ya entregó una clave, llame de inmediato al banco, al número que está en su tarjeta.</li></ul><div class="row"><button class="pri" data-a="quiz0">Repetir</button><button data-a="ir" data-v="reservar">Aprender más con un joven</button></div></div></section>`;
+ const x=SMS[S.q],b=S.resp!==null;
+ return `<section><div class="w">${barra(S.q,n)}<p>Mensaje ${S.q+1} de ${n}</p><h1 tabindex="-1">¿Este mensaje es confiable?</h1><div class="sms">${x[0]}</div>${b?`<p role="status"><b>${S.resp===x[1]?'¡Correcto!':'Esta vez no.'}</b> ${x[2]}</p><button class="pri" data-a="qsig">${S.q===n-1?'Ver resultado':'Siguiente mensaje'}</button>`:`<div class="row"><button data-a="resp" data-v="0">Es confiable</button><button data-a="resp" data-v="1">Es una estafa</button></div>`}</div></section>`}};
+const vista=()=>V[location.hash.slice(1)]?location.hash.slice(1):'inicio';
+const pinta=foco=>{const v=vista();document.documentElement.className=S.tam;$('#m').innerHTML=V[v]();
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('.tam button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.tam));
+ if(foco){scrollTo(0,0);$('#m h1')?.focus({preventScroll:true})}};
+const ir=v=>{if(vista()===v)pinta(1);else location.hash=v};
+const A={
+ tam(v){S.tam=v;guarda()},ir(v){if(v==='reservar'&&S.r.p===4)S.r=cero();ir(v);return 0},
+ tema0(v){S.r=cero();S.r.tema=+v;S.r.p=1;ir('reservar');return 0},
+ borra(v){CL.splice(+v,1);guarda()},
+ guia(v){S.g=+v;S.s=0;S.bien=false;S.mal=0;return 1},otra(){S.g=null;return 1},
+ toca(v){if(S.bien)return;if(+v===GUIAS[S.g].s[S.s][3])S.bien=true;else S.mal=1},
+ sig(){S.s++;S.bien=false;S.mal=0;return 1},atras(){if(S.s)S.s--;else S.g=null;S.bien=false;S.mal=0;return 1},
+ tema(v){if(S.r.tema!==+v){S.r.tema=+v;S.r.jov=S.r.hora=null}},jov(v){if(S.r.jov!==+v){S.r.jov=+v;S.r.hora=null}},
+ lug(v){S.r.lug=+v;if(!+v&&S.r.plan===2)S.r.plan=null},dia(v){S.r.dia=v},hora(v){S.r.hora=v},plan(v){S.r.plan=+v},
+ ant(){S.r.p--;return 1},nueva(){S.r=cero();return 1},
+ cont(){const r=S.r;if(r.p===3){CL.push({tema:TEMAS[r.tema][0],jov:JOV[r.jov].n,lug:LUG[r.lug],dia:r.dia,hora:r.hora});guarda()}r.p++;return 1},
+ resp(v){S.resp=+v;if(+v===SMS[S.q][1])S.pun++},qsig(){S.q++;S.resp=null;return 1},quiz0(){S.q=0;S.pun=0;S.resp=null;return 1}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,f=A[a](v);if(f===0)return;pinta(f);
+ if(!f){const n=[...document.querySelectorAll(`[data-a="${a}"]`)].find(x=>x.dataset.v===v);(n||$('.pri')||$('#m h1'))?.focus({preventScroll:true})}});
+document.addEventListener('input',e=>{if(e.target.id==='nom')S.r.nom=e.target.value});
+addEventListener('hashchange',()=>pinta(1));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const arranca=d=>{if(d&&d.r)S={...S,...d};pinta()};
+hot?.ready?hot.ready(arranca):arranca(hot?.data);
+}
+</script>
+</body>
+</html>
